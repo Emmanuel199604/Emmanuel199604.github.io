@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The portfolio of Asante - software developer, IT support, coding and robotics.">
+<title>Asante | My Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --blue:#0a3d91; --deep:#072c6b; --sky:#9cc8ff; --white:#ffffff; --text:#46536b; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; scroll-padding-top:110px; }
+  body { font-family:Inter,"Segoe UI",sans-serif; background:var(--blue); color:#e3edfc; line-height:1.75; }
+  h1,h2,h3,.logo { font-family:"Playfair Display",Georgia,serif; color:var(--white); line-height:1.2; }
+  .wrap { max-width:1100px; margin:auto; padding:0 24px; }
+  nav { position:sticky; top:0; z-index:10; background:var(--white); box-shadow:0 2px 14px rgba(0,0,0,.18); }
+  nav .wrap { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; padding-top:18px; padding-bottom:18px; gap:10px; }
+  .logo { font-size:1.4rem; font-weight:700; color:var(--blue); }
+  nav a { color:var(--deep); text-decoration:none; margin-right:20px; font-size:.78rem; letter-spacing:1.5px; text-transform:uppercase; font-weight:600; }
+  nav a:hover { color:#1d6fe0; }
+  .hero { display:flex; flex-wrap:wrap-reverse; align-items:center; justify-content:center; gap:56px; padding-top:90px; padding-bottom:90px; }
+  .hero > div { flex:1 1 300px; }
+  .eyebrow { color:var(--sky); font-size:.78rem; letter-spacing:3px; text-transform:uppercase; font-weight:600; }
+  h1 { font-size:clamp(2.6rem,7vw,4.4rem); margin:12px 0 8px; }
+  .subtitle { font-family:"Playfair Display",Georgia,serif; font-style:italic; font-size:1.5rem; color:var(--sky); margin-bottom:18px; }
+  .photo { width:280px; height:280px; border-radius:50%; object-fit:cover; object-position:center top; border:6px solid var(--white); box-shadow:0 0 0 8px rgba(156,200,255,.35); }
+  .btn { display:inline-block; margin:26px 12px 0 0; padding:13px 30px; border:1px solid var(--white); border-radius:30px; color:var(--white); text-decoration:none; font-size:.78rem; letter-spacing:1.5px; text-transform:uppercase; font-weight:600; transition:.3s; }
+  .btn:hover { background:var(--sky); border-color:var(--sky); color:var(--deep); }
+  .btn.solid { background:var(--white); color:var(--blue); }
+  .btn.solid:hover { background:var(--sky); }
+  section { padding:90px 0; border-top:1px solid rgba(255,255,255,.15); }
+  .white { background:var(--deep); }
+  h2 { font-size:2.4rem; text-align:center; }
+  h2::after { content:""; display:block; width:60px; height:2px; background:var(--sky); margin:16px auto 48px; }
+  h3 { font-size:1.35rem; margin-bottom:10px; }
+  .center { text-align:center; max-width:720px; margin:auto; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:30px; }
+  .grid.four { grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); }
+  .card { background:var(--white); color:var(--text); border-radius:10px; overflow:hidden; transition:.35s; }
+  .card h3 { color:var(--blue); }
+  .card:hover { transform:translateY(-6px); box-shadow:0 20px 40px rgba(0,0,0,.3); }
+  .card img { display:block; width:100%; height:200px; object-fit:cover; background:#dbe9ff; }
+  .body { padding:26px; }
+  .tags span { display:inline-block; border:1px solid #8fb8f5; border-radius:20px; padding:3px 12px; margin:10px 6px 0 0; font-size:.76rem; }
+  .card .btn { margin-top:18px; background:var(--blue); border-color:var(--blue); }
+  .service { text-align:center; padding:36px 26px; }
+  .service b { display:block; font-family:"Playfair Display",serif; font-size:2rem; color:#1d6fe0; margin-bottom:10px; }
+  #contact { text-align:center; }
+  footer { background:var(--white); color:var(--deep); text-align:center; padding:24px; font-size:.85rem; }
+
+    body { overflow-x:hidden; overflow-x:clip; }
+
+  /* Slide-in animation */
+  .reveal { opacity:0; transition:opacity .8s ease, transform .8s ease !important; }
+  .from-left { transform:translateX(-90px); }
+  .from-right { transform:translateX(90px); }
+  .reveal.show { opacity:1; transform:none; }
+
+  /* Carousel */
+  .grid.carousel { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; padding:10px 0 30px; scrollbar-width:none; }
+  .grid.carousel::-webkit-scrollbar { display:none; }
+  .carousel .card { flex:0 0 calc((100% - 60px) / 3); scroll-snap-align:start; }
+  .arrows { text-align:center; }
+  .arrows button { width:48px; height:48px; margin:0 8px; border-radius:50%; border:1px solid #fff; background:transparent; color:#fff; font-size:1.4rem; cursor:pointer; }
+  .arrows button:hover { background:#fff; color:#0a3d91; }
+  @media (max-width:900px) { .carousel .card { flex-basis:calc((100% - 30px) / 2); } }
+  @media (max-width:600px) { .carousel .card { flex-basis:100%; } }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <div class="logo">Asante's Portfolio</div>
+  <div>
+    <a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a>
+    <a href="#robotics">Robotics</a><a href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<header class="wrap hero">
+  <div>
+    <p class="eyebrow">Welcome</p>
+    <h1>My Portfolio</h1>
+    <p class="subtitle">Asante &mdash; Software Developer, IT Support &amp; Robotics</p>
+    <p>I'm Asante of Mhareeko Tech, working with web applications, IT support and educational robotics.</p>
+    <a class="btn solid" href="#projects">View My Work</a>
+    <a class="btn" href="cv.pdf" download>Download CV</a>
+  </div>
+  <img class="photo" src="images/profile.jpeg" alt="Photo of Asante">
+</header>
+
+<section id="about" class="white"><div class="wrap center">
+  <h2>About Me</h2>
+  <p>I develop web applications and websites, provide IT support and work with coding and
+     robotics tools. My focus is building things that are useful and easy to understand.</p>
+  <div class="tags">
+    <span>C#</span><span>ASP.NET MVC</span><span>Entity Framework</span><span>SQL Server</span>
+    <span>HTML &amp; CSS</span><span>JavaScript</span><span>jQuery</span><span>Bootstrap</span>
+    <span>Arduino</span><span>micro:bit</span><span>mBot2</span><span>Scratch</span><span>ACEBOTT</span>
+  </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <h2>What I Do</h2>
+  <div class="grid">
+    <div class="card service"><b>01</b><h3>Web Development</h3><p>School and business websites and web applications.</p></div>
+    <div class="card service"><b>02</b><h3>IT Support</h3><p>Troubleshooting, software installation, hardware repair and networking.</p></div>
+    <div class="card service"><b>03</b><h3>Coding &amp; Robotics</h3><p>Practical computing lessons and hands-on robotics projects.</p></div>
+  </div>
+</div></section>
+
+<section id="projects" class="white"><div class="wrap">
+  <h2>My Projects</h2>
+  <div class="grid">
+    <article class="card"><img src="images/edumax.jpeg" alt="EduMax dashboard"><div class="body">
+      <h3>EduMax</h3><p>School management system with admin, teacher, parent and student portals.</p>
+      <div class="tags"><span>Live</span><span>ASP.NET</span><span>SQL Server</span></div>
+      <a class="btn" href="https://edumax1-001-site1.etempurl.com/Account/Login" target="_blank" rel="noopener">Visit Site</a>
+    </div></article>
+    <article class="card"><img src="images/amari.jpeg" alt="Amari Clothing online store"><div class="body">
+      <h3>Amari Clothing</h3><p>E-commerce web app for a clothing business.</p>
+      <div class="tags"><span>Demo on request</span><span>E-commerce</span></div>
+    </div></article>
+    <article class="card"><img src="images/stepflex.jpeg" alt="StepFlex shop"><div class="body">
+      <h3>StepFlex</h3><p>Footwear and accessories shop with order tracking and verified-buyer reviews.</p>
+      <div class="tags"><span>Demo on request</span><span>ASP.NET MVC 5</span></div>
+    </div></article>
+    <article class="card"><img src="images/realestate.jpeg" alt="Real estate web app"><div class="body">
+      <h3>Real Estate Web App</h3><p>Web application for presenting properties to people looking to buy or rent.</p>
+      <div class="tags"><span>Demo on request</span><span>Web Application</span></div>
+    </div></article>
+    <article class="card"><img src="images/cleaning.jpeg" alt="Cleaning website"><div class="body">
+      <h3>Cleaning Website</h3><p>Website presenting a cleaning business and its services.</p>
+      <div class="tags"><span>Demo on request</span><span>Web Development</span></div>
+    </div></article>
+    <article class="card"><img src="images/mhareeko.jpeg" alt="Mhareeko Tech website"><div class="body">
+      <h3>Mhareeko Tech Website</h3><p>Company website introducing our services, with an admin dashboard.</p>
+      <div class="tags"><span>Demo on request</span><span>Web Development</span></div>
+    </div></article>
+  </div>
+</div></section>
+
+<section id="robotics"><div class="wrap">
+  <h2>Coding &amp; Robotics</h2>
+  <div class="grid four">
+    <article class="card"><img src="images/arduino.jpeg" alt="Arduino project"><div class="body">
+      <h3>Arduino &amp; ACEBOTT</h3><p>Electronics and robot kit projects using sensors, motors and code.</p>
+    </div></article>
+    <article class="card"><img src="images/microbit.jpeg" alt="micro:bit project"><div class="body">
+      <h3>micro:bit</h3><p>Interactive projects introducing programming through lights, buttons and sensors.</p>
+    </div></article>
+    <article class="card"><img src="images/mbot2.jpeg" alt="mBot2 robot"><div class="body">
+      <h3>mBot2</h3><p>Educational robot projects involving movement, sensors and programmed control.</p>
+    </div></article>
+    <article class="card"><img src="images/scratch.jpeg" alt="Scratch project"><div class="body">
+      <h3>Scratch Programming</h3><p>Block-based animations, stories and games that build logical thinking.</p>
+    </div></article>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Let's Work Together</h2>
+  <p>Available to discuss school systems, websites, IT support and robotics.</p>
+  <a class="btn solid" href="https://mail.google.com/mail/?view=cm&fs=1&to=asantee381@gmail.com" target="_blank" rel="noopener">Email Me</a>
+  <a class="btn" href="https://wa.me/0242238405">WhatsApp</a>
+  <a class="btn" href="https://github.com/Emmanuel199604">GitHub</a>
+  <a class="btn" href="https://www.linkedin.com/in/asante-emmanuel-151030188?utm_source=share_via&utm_content=profile&utm_medium=member_android">LinkedIn</a>
+</div></section>
+
+<footer>&copy; 2026 Asante | My Portfolio</footer><script>
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Carousels for Projects and Robotics
+  document.querySelectorAll('#projects .grid, #robotics .grid').forEach(track => {
+    track.classList.add('carousel');
+    const arrows = document.createElement('div');
+    arrows.className = 'arrows';
+    arrows.innerHTML = '<button aria-label="Previous">&#8249;</button><button aria-label="Next">&#8250;</button>';
+    track.after(arrows);
+
+    function move(direction) {
+      const step = track.querySelector('.card').offsetWidth + 30;
+      const end = track.scrollWidth - track.clientWidth - 5;
+      if (direction > 0 && track.scrollLeft >= end) track.scrollTo({ left: 0, behavior: 'smooth' });
+      else if (direction < 0 && track.scrollLeft <= 5) track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' });
+      else track.scrollBy({ left: direction * step, behavior: 'smooth' });
+    }
+
+    const [prev, next] = arrows.children;
+    prev.onclick = () => move(-1);
+    next.onclick = () => move(1);
+
+    // Auto slide, paused while the visitor is using it
+    let paused = false;
+    [track, arrows].forEach(el => {
+      el.addEventListener('mouseenter', () => paused = true);
+      el.addEventListener('mouseleave', () => paused = false);
+      el.addEventListener('touchstart', () => paused = true, { passive: true });
+      el.addEventListener('focusin', () => paused = true);
+    });
+    if (!calm) setInterval(() => { if (!paused) move(1); }, 4000);
+  });
+
+  // Slide in while scrolling
+  if (!calm && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        el.classList.add('show');
+        observer.unobserve(el);
+        setTimeout(() => el.classList.remove('reveal', 'from-left', 'from-right', 'show'), 1000);
+      });
+    }, { threshold: 0.15 });
+
+    function slide(selector, side) {
+      document.querySelectorAll(selector).forEach((el, i) => {
+        const from = side || (i % 2 ? 'from-right' : 'from-left');
+        el.classList.add('reveal', from);
+        observer.observe(el);
+      });
+    }
+
+    slide('section h2');
+    slide('#about p, #about .tags');
+    slide('.service');
+    slide('#projects .carousel', 'from-left');
+    slide('#robotics .carousel', 'from-right');
+    slide('#contact .wrap', 'from-left');
+  }
+</script>
+
+</body>
+</html>
